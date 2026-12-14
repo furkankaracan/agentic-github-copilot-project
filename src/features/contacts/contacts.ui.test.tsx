@@ -144,6 +144,39 @@ describe('Contacts', () => {
     expect(screen.getByText('2 of 11')).toBeInTheDocument();
   });
 
+  it('clears both filters with one keyboard-accessible action, including from no results', async () => {
+    const user = userEvent.setup();
+    renderApp({ route: '/contacts' });
+    const search = screen.getByRole('searchbox', { name: 'Search contacts' });
+    const account = screen.getByRole('combobox', { name: 'Account' });
+    const clearFilters = screen.getByRole('button', { name: 'Clear filters' });
+    const originalNames = contactNames();
+
+    expect(clearFilters).toBeDisabled();
+
+    await user.selectOptions(account, 'acc-004');
+    expect(clearFilters).toBeEnabled();
+    await user.selectOptions(account, '');
+    expect(clearFilters).toBeDisabled();
+
+    await user.type(search, 'fabrikam');
+    expect(clearFilters).toBeEnabled();
+
+    await user.selectOptions(account, 'acc-004');
+    expect(screen.getByText('0 of 11')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+
+    await user.tab();
+    expect(clearFilters).toHaveFocus();
+    await user.keyboard('{Enter}');
+
+    expect(search).toHaveValue('');
+    expect(account).toHaveValue('');
+    expect(screen.getByText('11 of 11')).toBeInTheDocument();
+    expect(contactNames()).toEqual(originalNames);
+    expect(clearFilters).toBeDisabled();
+  });
+
   it.each(['no-such-contact', 'Fabrikam Industries'])('shows no matches for query %j', async (query) => {
     const user = userEvent.setup();
     renderApp({ route: '/contacts' });

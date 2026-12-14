@@ -14,6 +14,11 @@ export function ContactListPage() {
   const searchResults = searchContacts(state.contacts, query);
   const contacts = (accountId ? contactsForAccount(searchResults, accountId) : searchResults)
     .sort((a, b) => a.lastName.localeCompare(b.lastName));
+  const filtersActive = query !== '' || accountId !== '';
+  const clearFilters = () => {
+    setQuery('');
+    setAccountId('');
+  };
 
   return (
     <>
@@ -55,6 +60,14 @@ export function ContactListPage() {
             </option>
           ))}
         </select>
+        <button
+          type="button"
+          className="button button-quiet"
+          disabled={!filtersActive}
+          onClick={clearFilters}
+        >
+          Clear filters
+        </button>
         <span className="muted">
           {contacts.length} of {state.contacts.length}
         </span>
