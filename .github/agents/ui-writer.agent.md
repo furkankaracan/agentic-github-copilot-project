@@ -36,7 +36,7 @@ If the task references a design (`docs/designs/ISSUE-<n>-*.md`), read it first a
 
 ## Self-review (there is no visual regression suite)
 
-Run `npm run dev`, open `http://localhost:5173`, walk the happy path and one error path with seed data, and tab through the new controls. Describe what you did.
+Follow **Browser previews** in `.github/copilot-instructions.md` for the current worktree. Walk the happy path and one error path with seed data, and tab through the new controls. Describe what you did.
 
 ## Final report
 
