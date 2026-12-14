@@ -107,7 +107,7 @@ export function AccountDetailPage() {
               {opportunities.map((o) => (
                 <tr key={o.id}>
                   <td>
-                    <Link to={`/opportunities/${o.accountId}`}>{o.name}</Link>
+                    <Link to={`/opportunities/${o.id}`}>{o.name}</Link>
                   </td>
                   <td>
                     <StageBadge stage={o.stage} />

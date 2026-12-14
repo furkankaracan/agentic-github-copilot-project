@@ -34,6 +34,25 @@ describe('Accounts', () => {
     expect(screen.queryByText('03 Feb 2026')).not.toBeInTheDocument();
   });
 
+  it('counts only non-closed opportunities as open deals', () => {
+    renderApp({ route: '/accounts' });
+
+    const northwindCells = within(screen.getByRole('row', { name: /Northwind Traders/ })).getAllByRole('cell');
+    const woodgroveCells = within(screen.getByRole('row', { name: /Woodgrove Bank/ })).getAllByRole('cell');
+
+    expect(northwindCells[5]).toHaveTextContent(/^2$/);
+    expect(woodgroveCells[5]).toHaveTextContent(/^0$/);
+  });
+
+  it('opens an opportunity from the account detail page', async () => {
+    const user = userEvent.setup();
+    renderApp({ route: '/accounts/acc-001' });
+
+    await user.click(screen.getByRole('link', { name: 'Northwind POS Rollout' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Northwind POS Rollout' })).toBeInTheDocument();
+  });
+
   it('shows the domain error when the name is already taken', async () => {
     const user = userEvent.setup();
     renderApp({ route: '/accounts/new' });
