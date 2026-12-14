@@ -1,0 +1,12 @@
+diff --git a/src/features/accounts/AccountDetailPage.tsx b/src/features/accounts/AccountDetailPage.tsx
+--- a/src/features/accounts/AccountDetailPage.tsx
++++ b/src/features/accounts/AccountDetailPage.tsx
+@@ -43,7 +43,7 @@
+       <section className="section" aria-labelledby="contacts-heading">
+         <div className="section-head">
+           <h2 id="contacts-heading">Contacts</h2>
+-          <Link className="button" to={`/contacts/new?accountId=${account.id}`}>
++          <Link className="button" to={`/contacts/new?account=${account.id}`}>
+             Add contact
+           </Link>
+         </div>

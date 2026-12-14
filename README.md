@@ -43,11 +43,25 @@ Do not enter real customer or personal data.
 | Contacts | List with search and account filter, create (linked to account) | Detail + edit, broader domain tests |
 | Opportunities | List, detail, create, stage pipeline with state machine | Loss reason, stage filter, weighted forecast |
 | Orders | Create from won opportunity, list, detail | Status lifecycle (submit → fulfil → invoice / cancel), line editing |
-| Dashboard | Pipeline, won revenue, win rate, closing next, latest orders | **Bug:** open pipeline includes lost deals |
+| Dashboard | Pipeline, won revenue, win rate, closing next, latest orders | Quick-create buttons |
 
 These exercises are self-contained; you do not need the original repository's issues or pull requests.
 Issues are not copied when you clone or fork. If you want to use the issue-based agents, enable **Issues**
 in your fork's settings and create your own using the included feature and bug templates.
+
+### Seed a bug for a live demo
+
+In a clean practice worktree, run **one** command from the repository root before starting the exercise:
+
+| Command | What to show |
+| --- | --- |
+| `git apply docs/exercises/account-contact.patch` | Open Northwind Traders, choose **Add contact** and check the selected account. |
+| `git apply docs/exercises/order-line.patch` | Open **SO-2026-0001** and compare the workshop line total with quantity times unit price. |
+
+The patches change only the local working copy. Start `npm run dev` and ask the agent to reproduce the
+symptom, write a failing test and fix it. Reloading resets CRM data, not the patch. To undo an untouched
+exercise, run `git apply -R` with the same patch path. If the agent already fixed it, inspect `git diff`
+instead. Do not commit the seeded regression.
 
 ## Try an agent workflow
 
