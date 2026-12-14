@@ -40,6 +40,13 @@ export function AccountDetailPage() {
         }
       />
 
+      <dl className="facts">
+        <div>
+          <dt>Created</dt>
+          <dd>{formatDate(account.createdAt)}</dd>
+        </div>
+      </dl>
+
       <section className="section" aria-labelledby="contacts-heading">
         <div className="section-head">
           <h2 id="contacts-heading">Contacts</h2>
