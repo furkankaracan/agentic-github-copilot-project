@@ -1,6 +1,8 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { createSeedState } from '@/data/seed';
+import { formatDate } from '@/lib/format';
 import { renderApp } from '@/test/render';
 
 describe('Accounts', () => {
@@ -13,6 +15,15 @@ describe('Accounts', () => {
     const rows = within(screen.getByRole('table')).getAllByRole('row');
     expect(rows).toHaveLength(2); // header + Fabrikam
     expect(screen.getByRole('link', { name: 'Fabrikam Industries' })).toBeInTheDocument();
+  });
+
+  it('shows the creation date of the selected account on its detail page', () => {
+    const state = createSeedState();
+    const account = state.accounts[1];
+    renderApp({ route: `/accounts/${account.id}`, state });
+
+    expect(screen.getByRole('heading', { level: 1, name: account.name })).toBeInTheDocument();
+    expect(screen.getByText(`Created ${formatDate(account.createdAt)}`, { exact: false })).toBeInTheDocument();
   });
 
   it('creates an account and opens its detail page', async () => {

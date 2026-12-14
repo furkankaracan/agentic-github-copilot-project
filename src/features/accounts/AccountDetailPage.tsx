@@ -36,6 +36,8 @@ export function AccountDetailPage() {
                 </a>
               </>
             ) : null}
+            <br />
+            Created {formatDate(account.createdAt)}
           </>
         }
       />
