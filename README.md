@@ -44,7 +44,7 @@ Do not enter real customer or personal data.
 | Area | Built | Practice ideas |
 | --- | --- | --- |
 | Accounts | List with search, detail, create | Edit, delete with guard |
-| Contacts | List with search and account filter, create (linked to account) | Detail + edit, broader domain tests |
+| Contacts | Search and filter by account, clear both with **Clear filters**, create (linked to account) | Detail + edit, broader domain tests |
 | Opportunities | List, detail, create, stage pipeline with state machine | Loss reason, stage filter, weighted forecast |
 | Orders | Create from won opportunity, list, detail | Status lifecycle (submit → fulfil → invoice / cancel), line editing |
 | Dashboard | Pipeline, won revenue, win rate, closing next, latest orders | Quick-create buttons |

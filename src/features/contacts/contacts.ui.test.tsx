@@ -144,6 +144,52 @@ describe('Contacts', () => {
     expect(screen.getByText('2 of 11')).toBeInTheDocument();
   });
 
+  it('enables Clear filters for either filter alone and disables it after each click', async () => {
+    const user = userEvent.setup();
+    renderApp({ route: '/contacts' });
+    const search = screen.getByRole('searchbox', { name: 'Search contacts' });
+    const account = screen.getByRole('combobox', { name: 'Account' });
+    const clear = screen.getByRole('button', { name: 'Clear filters' });
+
+    expect(clear).toBeDisabled();
+
+    await user.type(search, 'fabrikam');
+    expect(clear).toBeEnabled();
+    await user.click(clear);
+    expect(search).toHaveValue('');
+    expect(clear).toBeDisabled();
+
+    await user.selectOptions(account, 'Woodgrove Bank');
+    expect(clear).toBeEnabled();
+    await user.click(clear);
+    expect(account).toHaveDisplayValue('All accounts');
+    expect(clear).toBeDisabled();
+  });
+
+  it('restores the original contact order and count from zero results with Enter', async () => {
+    const user = userEvent.setup();
+    renderApp({ route: '/contacts' });
+    const originalNames = contactNames();
+    const search = screen.getByRole('searchbox', { name: 'Search contacts' });
+    const account = screen.getByRole('combobox', { name: 'Account' });
+
+    await user.type(search, 'fabrikam');
+    await user.selectOptions(account, 'Woodgrove Bank');
+
+    expect(screen.getByText('0 of 11')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    const clear = screen.getByRole('button', { name: 'Clear filters' });
+    await user.tab();
+    expect(clear).toHaveFocus();
+    await user.keyboard('{Enter}');
+
+    expect(search).toHaveValue('');
+    expect(account).toHaveDisplayValue('All accounts');
+    expect(screen.getByText('11 of 11')).toBeInTheDocument();
+    expect(contactNames()).toEqual(originalNames);
+    expect(clear).toBeDisabled();
+  });
+
   it.each(['no-such-contact', 'Fabrikam Industries'])('shows no matches for query %j', async (query) => {
     const user = userEvent.setup();
     renderApp({ route: '/contacts' });

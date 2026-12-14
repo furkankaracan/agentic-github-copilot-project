@@ -55,6 +55,17 @@ export function ContactListPage() {
             </option>
           ))}
         </select>
+        <button
+          type="button"
+          className="button"
+          disabled={query === '' && accountId === ''}
+          onClick={() => {
+            setQuery('');
+            setAccountId('');
+          }}
+        >
+          Clear filters
+        </button>
         <span className="muted">
           {contacts.length} of {state.contacts.length}
         </span>
