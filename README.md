@@ -23,6 +23,10 @@ npm ci
 npm run dev        # http://localhost:5173
 ```
 
+The dev server does not launch a browser. Open the URL yourself or ask Copilot to show the app in
+its built-in Browser canvas. To preview a child session's changes alongside the original, run
+`npm run dev:child` in the child's worktree and switch the same tab to `http://localhost:5174`.
+
 Static seed data, no backend, no database. Every change lives in memory and resets on reload.
 The sample names and contact details are fictional; email addresses use reserved `.example` domains.
 Do not enter real customer or personal data.

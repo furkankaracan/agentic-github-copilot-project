@@ -17,6 +17,7 @@ The codebase is a teaching repository for agentic development. Its conventions a
 | --- | --- |
 | Install | `npm ci` |
 | Dev server | `npm run dev` (port 5173, strict) |
+| Child worktree dev server | `npm run dev:child` (port 5174, strict) |
 | All tests | `npm test` |
 | One test file | `npm test -- src/domain/orders.test.ts` |
 | Lint | `npm run lint` |
@@ -24,6 +25,13 @@ The codebase is a teaching repository for agentic development. Its conventions a
 | Everything CI runs | `npm run verify` then `npm run build` |
 
 Never claim a change is done until `npm run verify` passes.
+
+### Browser previews
+
+- In the Copilot app, use the built-in **Browser canvas** beside the chat for live demos and UI checks. Open the relevant route and reuse the same tab for before and after. Do not launch an external browser or a separate Playwright window.
+- Run `npm run dev` in the presenting worktree. For a delegated demo, the child runs `npm run dev:child` in its own worktree, reports its URL and keeps the server available for the demo. In the parent canvas, switch the same route from `http://localhost:5173` to `http://localhost:5174` to show the child's changes.
+- Confirm the server started before navigating. If the port is occupied, do not assume it serves this worktree or stop someone else's server. Report the conflict.
+- If the canvas is unavailable, share the URL and manual steps. State which visual checks were not performed.
 
 ## Architecture quick reference
 

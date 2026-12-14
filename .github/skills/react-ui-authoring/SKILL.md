@@ -35,6 +35,6 @@ The UI is deliberately plain: function components, local `useState`, one global 
 Before reporting done:
 
 1. `npm run verify` passes.
-2. Start `npm run dev`, open the page at `http://localhost:5173`, and walk the happy path and one error path with seed data.
+2. Follow **Browser previews** in `.github/copilot-instructions.md` for the current worktree. Walk the happy path and one error path with seed data.
 3. Check keyboard: tab order reaches every control, focus ring visible.
 4. Report the manual steps you ran.
