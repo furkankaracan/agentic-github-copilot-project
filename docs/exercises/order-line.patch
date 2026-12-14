@@ -1,0 +1,12 @@
+diff --git a/src/features/orders/OrderDetailPage.tsx b/src/features/orders/OrderDetailPage.tsx
+--- a/src/features/orders/OrderDetailPage.tsx
++++ b/src/features/orders/OrderDetailPage.tsx
+@@ -69,7 +69,7 @@
+                 <td>{line.product}</td>
+                 <td className="num">{line.quantity}</td>
+                 <td className="num">{formatMoney(line.unitPrice, true)}</td>
+-                <td className="num">{formatMoney(line.quantity * line.unitPrice, true)}</td>
++                <td className="num">{formatMoney(line.unitPrice, true)}</td>
+               </tr>
+             ))}
+           </tbody>
