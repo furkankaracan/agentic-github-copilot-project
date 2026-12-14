@@ -74,7 +74,7 @@ export function AccountListPage() {
                 </td>
                 <td className="num">{state.contacts.filter((c) => c.accountId === account.id).length}</td>
                 <td className="num">
-                  {state.opportunities.filter((o) => o.accountId === account.id && !isClosedStage(o.stage)).length}
+                  {state.opportunities.filter((o) => o.accountId === account.id && isClosedStage(o.stage)).length}
                 </td>
               </tr>
             ))}
