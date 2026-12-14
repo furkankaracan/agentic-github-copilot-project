@@ -27,6 +27,13 @@ describe('Accounts', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Proseware Inc.' })).toBeInTheDocument();
   });
 
+  it('shows when the selected account was created', () => {
+    renderApp({ route: '/accounts/acc-001' });
+
+    expect(screen.getByText('Created').nextElementSibling).toHaveTextContent('12 Jan 2026');
+    expect(screen.queryByText('03 Feb 2026')).not.toBeInTheDocument();
+  });
+
   it('shows the domain error when the name is already taken', async () => {
     const user = userEvent.setup();
     renderApp({ route: '/accounts/new' });
